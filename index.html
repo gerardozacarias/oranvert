@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>ORANVERT – Colección Científica Didáctica de Vertebrados</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --verde-oscuro: #0a3300;
+      --verde-medio: #038232;
+      --verde-claro: #48b810;
+      --verde-palido: #eafbe7;
+      --amarillo: #f6c700;
+      --fondo: #f5f7f2;
+      --blanco: #ffffff;
+      --texto: #1a1a1a;
+      --texto-suave: #555;
+      --sidebar-w: 240px;
+      --radio: 12px;
+      --sombra: 0 4px 24px rgba(10,51,0,0.10);
+      --sombra-hover: 0 12px 40px rgba(10,51,0,0.18);
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Source Sans 3', Arial, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      display: flex;
+      min-height: 100vh;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    h2 { color: var(--verde-oscuro); font-size: 1.75rem; margin-bottom: 16px; }
+    p { text-align: justify; line-height: 1.7; color: var(--texto-suave); }
+    a { color: var(--verde-medio); }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; line-height: 1.6; }
+    hr { border: none; border-top: 1px solid #dde8d8; margin: 24px 0; }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--verde-oscuro);
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+      overflow-y: auto;
+    }
+    .sidebar-brand {
+      padding: 28px 20px 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .sidebar-brand .acronimo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--verde-claro);
+      letter-spacing: 2px;
+    }
+    .sidebar-brand .subtitulo {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.4;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .sidebar nav { flex: 1; padding: 16px 0; }
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.82);
+      padding: 11px 22px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      transition: background 0.2s, color 0.2s, border-left 0.2s;
+      border-left: 3px solid transparent;
+    }
+    .sidebar a .nav-icon { font-size: 1rem; opacity: 0.7; flex-shrink: 0; }
+    .sidebar a:hover, .sidebar a.active {
+      background: rgba(72,184,16,0.15);
+      color: #fff;
+      border-left-color: var(--verde-claro);
+    }
+    .sidebar a.active .nav-icon { opacity: 1; }
+    .sidebar-logos {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 16px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .sidebar-logos img {
+      width: 60px; height: 60px;
+      border-radius: 8px;
+      background: #fff;
+      object-fit: contain;
+      padding: 3px;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main-content {
+      margin-left: var(--sidebar-w);
+      width: calc(100% - var(--sidebar-w));
+      padding-bottom: 40px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, var(--verde-oscuro) 0%, #0f5200 100%);
+      color: #fff;
+      padding: 40px 40px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 280px; height: 280px;
+      border-radius: 50%;
+      background: rgba(72,184,16,0.08);
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 30%;
+      width: 180px; height: 180px;
+      border-radius: 50%;
+      background: rgba(246,199,0,0.06);
+    }
+    header .header-text { position: relative; z-index: 1; }
+    header h1 {
+      font-size: 1.9rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    header p {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.95rem;
+      text-align: left;
+      max-width: 520px;
+    }
+    header img {
+      height: 90px;
+      width: auto;
+      object-fit: contain;
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    /* ===== SECCIONES ===== */
+    section {
+      background: var(--blanco);
+      margin: 24px 28px;
+      border-radius: var(--radio);
+      padding: 32px 36px;
+      box-shadow: var(--sombra);
+      animation: fadeUp 0.5s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== BADGE NOVEDADES ===== */
+    .badge-nuevo {
+      display: inline-block;
+      background: var(--amarillo);
+      color: var(--verde-oscuro);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* ===== SECCIÓN NOVEDADES ===== */
+    .novedades-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .novedad-card {
+      border: 1px solid #dde8d8;
+      border-radius: var(--radio);
+      padding: 20px;
+      background: var(--verde-palido);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .novedad-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--sombra-hover);
+    }
+    .novedad-card .nov-fecha {
+      font-size: 0.78rem;
+      color: var(--verde-medio);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .novedad-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--verde-oscuro);
+      margin-bottom: 8px;
+    }
+    .novedad-card p {
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    .novedad-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 20px;
+      margin-top: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .tag-coleccion { background: #d4f5c8; color: #0a5200; }
+    .tag-investigacion { background: #cce8ff; color: #003f7a; }
+    .tag-extension { background: #fff0c2; color: #6b4700; }
+
+    /* ===== TABLA ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.93rem;
+    }
+    thead tr { background: var(--verde-claro); color: #fff; }
+    thead th {
+      padding: 12px 16px;
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    tbody tr:nth-child(even) { background: var(--verde-palido); }
+    tbody tr:last-child { font-weight: 700; background: #d4f5c8; }
+    tbody td { padding: 10px 16px; text-align: center; }
+    tbody td:first-child { text-align: left; font-family: 'Source Sans 3', monospace; }
+
+    /* ===== GRÁFICOS ===== */
+    .graficos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+    .grafico-box {
+      background: var(--fondo);
+      border-radius: var(--radio);
+      padding: 20px;
+      text-align: center;
+      border: 1px solid #dde8d8;
+    }
+    .grafico-box p { font-size: 0.85rem; margin-top: 10px; text-align: center; }
+
+    /* ===== CARDS VERTEBRADOS ===== */
+    .filtros-grupo {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .filtro-btn {
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 2px solid var(--verde-medio);
+      background: transparent;
+      color: var(--verde-medio);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Source Sans 3', sans-serif;
+    }
+    .filtro-btn:hover, .filtro-btn.activo {
+      background: var(--verde-medio);
+      color: #fff;
+    }
+    .vertebrados-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+      margin-top: 8px;
+    }
+    .card {
+      border-radius: 16px;
+      background: var(--blanco);
+      box-shadow: var(--sombra);
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--sombra-hover);
+    }
+    .card-image {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      background-color: var(--verde-palido);
+    }
+    .card-text {
+      padding: 18px 18px 12px;
+      flex: 1;
+    }
+    .card-text .date {
+      font-size: 0.75rem;
+      color: var(--verde-medio);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .card-text h2 {
+      font-size: 0.97rem;
+      color: var(--verde-oscuro);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    .card-text p {
+      font-size: 0.85rem;
+      text-align: left;
+      line-height: 1.55;
+    }
+    .card-stats {
+      display: flex;
+      border-top: 1px solid #e8f0e4;
+      background: var(--fondo);
+      align-items: center;
+      justify-content: space-around;
+      padding: 10px 0;
+    }
+    .stat { text-align: center; flex: 1; padding: 4px 0; }
+    .stat .value { font-size: 0.85rem; font-weight: 700; color: var(--verde-medio); display: block; }
+    .stat .type { font-size: 0.72rem; color: var(--texto-suave); }
+    .stat.border { border-left: 1px solid #d8e8d4; border-right: 1px solid #d8e8d4; }
+
+    /* ===== INVESTIGACIONES ===== */
+    .investigacion-img {
+      float: right;
+      width: 420px;
+      max-width: 42vw;
+      margin: 0 0 16px 28px;
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+    }
+    .clearfix::after { content: ''; display: table; clear: both; }
+
+    /* ===== GALERÍA ===== */
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .galeria-grid figure { margin: 0; position: relative; overflow: hidden; border-radius: var(--radio); }
+    .galeria-grid img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+      background: var(--verde-palido);
+    }
+    .galeria-grid figure:hover img { transform: scale(1.06); }
+    .galeria-grid figcaption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(10,51,0,0.82));
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 22px 10px 10px;
+      transform: translateY(100%);
+      transition: transform 0.3s;
+      line-height: 1.35;
+    }
+    .galeria-grid figure:hover figcaption { transform: translateY(0); }
+
+    /* ===== RECURSOS ===== */
+    .recursos-lista { list-style: none; padding: 0; margin-top: 12px; }
+    .recursos-lista li {
+      padding: 14px 18px;
+      background: var(--verde-palido);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border-left: 4px solid var(--verde-medio);
+    }
+    .recursos-lista a {
+      font-weight: 600;
+      color: var(--verde-oscuro);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .recursos-lista a:hover { color: var(--verde-medio); }
+
+    /* ===== MAPA ===== */
+    #map {
+      width: 100%;
+      height: 420px;
+      border-radius: var(--radio);
+      box-shadow: var(--sombra);
+      margin-top: 12px;
+    }
+
+    /* ===== CONTACTO ===== */
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 16px;
+    }
+    .contacto-info p { text-align: left; margin-bottom: 10px; }
+    .contacto-info .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .contacto-info .info-icon { font-size: 1.2rem; margin-top: 2px; flex-shrink: 0; }
+    form { display: flex; flex-direction: column; gap: 12px; }
+    form input, form textarea {
+      padding: 10px 14px;
+      border: 1.5px solid #ccdcc7;
+      border-radius: 8px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.93rem;
+      background: var(--fondo);
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    form input:focus, form textarea:focus {
+      outline: none;
+      border-color: var(--verde-medio);
+      background: #fff;
+    }
+    form textarea { min-height: 120px; resize: vertical; }
+    form button {
+      background: var(--verde-oscuro);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Source Sans 3', sans-serif;
+      transition: background 0.2s;
+      align-self: flex-start;
+    }
+    form button:hover { background: var(--verde-medio); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--verde-oscuro);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 24px 28px;
+      font-size: 0.85rem;
+      margin: 0 28px;
+      border-radius: var(--radio) var(--radio) 0 0;
+    }
+    footer span { color: var(--verde-claro); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      :root { --sidebar-w: 0px; }
+      .sidebar {
+        position: fixed;
+        top: 0; left: -260px;
+        width: 260px;
+        transition: left 0.3s;
+        z-index: 2000;
+      }
+      .sidebar.open { left: 0; }
+      .main-content { margin-left: 0; width: 100%; }
+      .menu-toggle {
+        display: flex !important;
+        position: fixed;
+        top: 12px; left: 12px;
+        z-index: 3000;
+        background: var(--verde-oscuro);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+      header { padding: 52px 20px 28px; flex-direction: column; }
+      header img { display: none; }
+      section { margin: 16px 12px; padding: 22px 18px; }
+      .contacto-grid { grid-template-columns: 1fr; }
+      .investigacion-img { float: none; width: 100%; max-width: 100%; margin: 0 0 16px 0; }
+      footer { margin: 0 12px; }
+      .novedades-grid { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 901px) {
+      .menu-toggle { display: none !important; }
+      .sidebar-overlay { display: none !important; }
+    }
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 1999;
+    }
+    .sidebar-overlay.visible { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Botón menú móvil -->
+  <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menú">☰</button>
+  <div class="sidebar-overlay" id="overlay" onclick="toggleMenu()"></div>
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="acronimo">ORANVERT</div>
+      <div class="subtitulo">Colección Científica Didáctica de Vertebrados · Orán</div>
+    </div>
+    <nav>
+      <a href="#inicio"><span class="nav-icon">🐆</span> Sobre la Colección</a>
+      <a href="#novedades"><span class="nav-icon">🔔</span> Novedades</a>
+      <a href="#vertebrados"><span class="nav-icon">🐢</span> Vertebrados</a>
+      <a href="#investigaciones"><span class="nav-icon">🔬</span> Investigaciones</a>
+      <a href="#publicaciones"><span class="nav-icon">📄</span> Publicaciones</a>
+      <a href="#recursos"><span class="nav-icon">📚</span> Recursos Didácticos</a>
+      <a href="#mapa"><span class="nav-icon">🗺️</span> Mapa Interactivo</a>
+      <a href="#galeria"><span class="nav-icon">📷</span> Galería</a>
+      <a href="#contacto"><span class="nav-icon">✉️</span> Contacto</a>
+    </nav>
+    <div class="sidebar-logos">
+      <img src="logo_unsa.png" alt="Logo UNSa">
+      <img src="logo_sede.jpg" alt="Logo Facultad Regional Orán">
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- HEADER -->
+    <header>
+      <div class="header-text">
+        <h1>Colección Científica Didáctica de Vertebrados</h1>
+        <p>Un espacio para aprender y explorar la diversidad de los vertebrados del Norte Argentino · Facultad Regional Orán, UNSa</p>
+      </div>
+      <img src="logo_vertebrados.png" alt="Logo ORANVERT">
+    </header>
+
+    <!-- 1. SOBRE LA COLECCIÓN -->
+    <section id="inicio">
+      <h2>Sobre la Colección</h2>
+      <p>Bienvenidos a la Colección Científica Didáctica de la Cátedra de Vertebrados, de la carrera de Ingeniería en Recursos Naturales y Medio Ambiente de la Facultad Regional Orán, Universidad Nacional de Salta.</p>
+      <p style="margin-top:10px;">La presente colección, bajo el acrónimo <strong>ORANVERT</strong> (Vertebrados Orán), constituye un valioso recurso académico y patrimonial orientado a la enseñanza, la investigación y la extensión universitaria.</p>
+      <p style="margin-top:10px;">Fue iniciada en el año <strong>2016</strong> por el <strong>Lic. Gerardo Gabriel Zacarías</strong>, en el marco de sus funciones como Jefe de Trabajos Prácticos de la cátedra de Vertebrados, quien es actualmente Profesor Adjunto de la misma.</p>
+      <blockquote style="margin: 18px 0 0 0; padding: 16px 20px; background: var(--verde-palido); border-left: 4px solid var(--verde-medio); border-radius: 0 8px 8px 0;">
+        <p style="text-align:left; margin:0; color: var(--verde-oscuro); font-size: 0.95rem;">La colección cuenta con reconocimiento institucional formal: el Consejo Directivo de la Facultad Regional Orán (UNSa) la declaró <strong>patrimonio científico y didáctico</strong> de la Facultad, consolidando su rol como recurso estratégico para la formación en ciencias naturales y la investigación de la biodiversidad del norte argentino.</p>
+      </blockquote>
+      <p style="margin-top:10px;">Los ejemplares provienen de diversas localidades del norte argentino, con énfasis en las especies registradas para el Departamento Orán (Salta, Argentina). Todos provienen de animales hallados sin vida, principalmente por atropellamientos en la Ruta Nacional 34. En ella se encuentran depositados <strong>127 ejemplares</strong> representados por esqueletos y restos óseos, tejidos conservados, huevos y nidos, moldes de huellas, heces y ejemplares taxidermizados.</p>
+
+      <hr>
+      <table>
+        <thead>
+          <tr>
+            <th>Acrónimo</th>
+            <th>N° de ejemplares</th>
+            <th>N° de especies</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>ORANVERT-ict</td><td>14</td><td>9</td></tr>
+          <tr><td>ORANVERT-herp</td><td>29</td><td>16</td></tr>
+          <tr><td>ORANVERT-ornithol</td><td>32</td><td>16</td></tr>
+          <tr><td>ORANVERT-mastozool</td><td>52</td><td>25</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>127</strong></td><td><strong>66</strong></td></tr>
+        </tbody>
+      </table>
+      <hr>
+
+      <div class="graficos-grid">
+        <div class="grafico-box">
+          <canvas id="graficoTorta" width="280" height="280"></canvas>
+          <p>Porcentaje de cada grupo</p>
+        </div>
+        <div class="grafico-box">
+          <canvas id="graficoHistograma1" width="280" height="280"></canvas>
+          <p>N° de ejemplares por grupo</p>
+        </div>
+        <div class="grafico-box">
+          <canvas id="graficoHistograma2" width="280" height="280"></canvas>
+          <p>N° de especies por grupo</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOVEDADES (nueva sección) -->
+    <section id="novedades">
+      <h2>Novedades <span class="badge-nuevo">Nuevo</span></h2>
+      <p>Últimas noticias, incorporaciones y actividades de la colección.</p>
+      <div class="novedades-grid">
+        <div class="novedad-card">
+          <div class="nov-fecha">Marzo 2026</div>
+          <h3>Donación de la Fundación de Historia Natural Félix de Azara</h3>
+          <p>La Colección ORANVERT recibió una donación de materiales e insumos de laboratorio por parte de la <strong>Fundación de Historia Natural Félix de Azara</strong>. Esta contribución fortalece la capacidad operativa de la colección para la conservación y el estudio de los ejemplares depositados.</p>
+          <span class="novedad-tag tag-coleccion">Colección</span>
+        </div>
+        <div class="novedad-card">
+          <div class="nov-fecha">Febrero 2025</div>
+          <h3>Avance del proyecto CIUNSa</h3>
+          <p>Se completó la primera etapa del relevamiento de macrovertebrados en el área de Finca El Oculto. Los resultados preliminares se presentarán próximamente.</p>
+          <span class="novedad-tag tag-investigacion">Investigación</span>
+        </div>
+        <div class="novedad-card">
+          <div class="nov-fecha">Diciembre 2024</div>
+          <h3>Visita de escuelas secundarias</h3>
+          <p>Más de 60 estudiantes de escuelas secundarias de Orán visitaron la colección en el marco de actividades de extensión universitaria.</p>
+          <span class="novedad-tag tag-extension">Extensión</span>
+        </div>
+        <div class="novedad-card">
+          <div class="nov-fecha">Noviembre 2024</div>
+          <h3>1° Jornadas de Concientización Ambiental</h3>
+          <p>El Lic. Zacarías presentó ORANVERT en las Primeras Jornadas de Concientización Ambiental de la Facultad Regional Orán.</p>
+          <span class="novedad-tag tag-extension">Extensión</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VERTEBRADOS -->
+    <section id="vertebrados">
+      <h2>Vertebrados</h2>
+      <p>La Colección <strong>ORANVERT</strong> presenta 18 fichas representativas de la biodiversidad local, organizadas en cuatro ramas especializadas. Cada ficha incluye nombre científico, etimología, procedencia y tipo de material disponible.</p>
+      <ul style="margin: 14px 0 20px;">
+        <li><strong>ORANVERT-ict</strong>: Ictiología (peces)</li>
+        <li><strong>ORANVERT-herp</strong>: Herpetología (anfibios y reptiles)</li>
+        <li><strong>ORANVERT-ornithol</strong>: Ornitología (aves)</li>
+        <li><strong>ORANVERT-mastozool</strong>: Mastozoología (mamíferos)</li>
+      </ul>
+
+      <!-- Filtros -->
+      <div class="filtros-grupo">
+        <button class="filtro-btn activo" onclick="filtrar('todos', this)">Todos</button>
+        <button class="filtro-btn" onclick="filtrar('CHONDRICHTYES', this)">Chondrichthyes</button>
+        <button class="filtro-btn" onclick="filtrar('OSTEICHTHYES', this)">Osteichthyes</button>
+        <button class="filtro-btn" onclick="filtrar('AMPHIBIA', this)">Amphibia</button>
+        <button class="filtro-btn" onclick="filtrar('TEIFORMATA', this)">Teiformata</button>
+        <button class="filtro-btn" onclick="filtrar('SERPENTES', this)">Serpentes</button>
+        <button class="filtro-btn" onclick="filtrar('CROCODILIA', this)">Crocodilia</button>
+        <button class="filtro-btn" onclick="filtrar('TESTUDINES', this)">Testudines</button>
+        <button class="filtro-btn" onclick="filtrar('AVES', this)">Aves</button>
+        <button class="filtro-btn" onclick="filtrar('MAMMALIA', this)">Mammalia</button>
+      </div>
+
+      <div class="vertebrados-cards" id="cards-container">
+
+        <div class="card" data-grupo="CHONDRICHTYES">
+          <div class="card-image" style="background-image: url('1.jpg');"></div>
+          <div class="card-text">
+            <span class="date">CHONDRICHTYES</span>
+            <h2><i>Carcharhinus leucas</i> (Müller y Henle, 1839)</h2>
+            <p><strong>Etimología:</strong> "tiburón de piel áspera" + "blanco"<br>
+            <strong>Procedencia:</strong> Islote de la Isla Margarita, Venezuela.<br>
+            <strong>N° Colección:</strong> ORANVERT-ict-007</p>
+            <p><strong>Material:</strong> Mandíbula cartilaginosa, buen estado de conservación.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="CHONDRICHTYES">
+          <div class="card-image" style="background-image: url('2.jpg');"></div>
+          <div class="card-text">
+            <span class="date">CHONDRICHTYES</span>
+            <h2><i>Callorhinchus callorynchus</i> (Linnaeus, 1758)</h2>
+            <p><strong>Etimología:</strong> "hocico hermoso"<br>
+            <strong>Procedencia:</strong> Puerto Madryn, Chubut, Argentina.<br>
+            <strong>N° Colección:</strong> ORANVERT-ict-006</p>
+            <p><strong>Material:</strong> Huevos coriáceos disecados, buen estado de conservación.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="OSTEICHTHYES">
+          <div class="card-image" style="background-image: url('3.jpg');"></div>
+          <div class="card-text">
+            <span class="date">OSTEICHTHYES</span>
+            <h2><i>Pseudoplatystoma fasciatum</i> (Linnaeus, 1766)</h2>
+            <p><strong>Etimología:</strong> "boca ancha y falsa" + "con bandas"<br>
+            <strong>Procedencia:</strong> Río Bermejo, Orán, Salta, Argentina.<br>
+            <strong>N° Colección:</strong> ORANVERT-ict-010</p>
+            <p><strong>Material:</strong> Cabeza taxidermizada, buen estado de conservación.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="OSTEICHTHYES">
+          <div class="card-image" style="background-image: url('4.jpg');"></div>
+          <div class="card-text">
+            <span class="date">OSTEICHTHYES</span>
+            <h2><i>Salminus brasiliensis</i> (Cuvier, 1816)</h2>
+            <p><strong>Etimología:</strong> "pez" + "de Brasil"<br>
+            <strong>Procedencia:</strong> Río Bermejo, Orán, Salta, Argentina.<br>
+            <strong>N° Colección:</strong> ORANVERT-ict-009</p>
+            <p><strong>Material:</strong> Cabeza taxidermizada, buen estado de conservación.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="AMPHIBIA">
+          <div class="card-image" style="background-image: url('5.jpg');"></div>
+          <div class="card-text">
+            <span class="date">AMPHIBIA</span>
+            <h2><i>Leptodactylus macrosternum</i> (Miranda-Ribeiro, 1926)</h2>
+            <p><strong>Etimología:</strong> "dedos delgados" + "esternón grande"<br>
+            <strong>Procedencia:</strong> Orán, Salta, Argentina.<br>
+            <strong>N° Colección:</strong> ORANVERT-herp-002</p>
+            <p><strong>Material:</strong> Ejemplar taxidermizado, buen estado de conservación.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="AMPHIBIA">
+          <div class="card-image" style="background-image: url('6.jpg');"></div>
+          <div class="card-text">
+            <span class="date">AMPHIBIA</span>
+            <h2><i>Rhinella spinulosa</i> (Wiegmann, 1834)</h2>
+            <p><strong>Etimología:</strong> "Rhinella": pequeño sapo; "spinulosa": con espinas<br>
+            <strong>Procedencia:</strong> Orán, Salta, Argentina.<br>
+            <strong>N° Colección:</strong> ORANVERT-herp-003</p>
+            <p><strong>Material:</strong> Ejemplar conservado en formol.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="AVES">
+          <div class="card-image" style="background-image: url('9.jpg');"></div>
+          <div class="card-text">
+            <span class="date">AVES</span>
+            <h2><i>Rhea americana</i> (Linnaeus, 1758)</h2>
+            <p><strong>Etimología:</strong> "Rhea": nombre mitológico; "americana": de América<br>
+            <strong>Procedencia:</strong> Finca Manzano, Rosario de Lerma, Salta.<br>
+            <strong>N° Colección:</strong> ORANVERT-ornithol-001</p>
+            <p><strong>Material:</strong> Plumas, huevos y molde de huella en yeso.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="AVES">
+          <div class="card-image" style="background-image: url('10.jpg');"></div>
+          <div class="card-text">
+            <span class="date">AVES</span>
+            <h2><i>Jacana jacana</i> (Linnaeus, 1766)</h2>
+            <p><strong>Etimología:</strong> del tupí "jaçanã"<br>
+            <strong>Procedencia:</strong> Junta Ríos Pescado y Bermejo, Orán, Salta.<br>
+            <strong>N° Colección:</strong> ORANVERT-ornithol-027</p>
+            <p><strong>Material:</strong> Molde de huella en yeso, buen estado de conservación.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="CROCODILIA">
+          <div class="card-image" style="background-image: url('7.jpg');"></div>
+          <div class="card-text">
+            <span class="date">CROCODILIA</span>
+            <h2><i>Caiman latirostris</i> (Daudin, 1802)</h2>
+            <p><strong>Etimología:</strong> "<i>Caiman</i>": caimán; "<i>latirostris</i>": hocico ancho<br>
+            <strong>Procedencia:</strong> Ruta Provincial N°5, Pichanal, Salta, Argentina.<br>
+            <strong>N° Colección:</strong> ORANVERT-herp-001</p>
+            <p><strong>Material:</strong> Ejemplar taxidermizado, buen estado de conservación.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="CROCODILIA">
+          <div class="card-image" style="background-image: url('8.jpg');"></div>
+          <div class="card-text">
+            <span class="date">CROCODILIA</span>
+            <h2><i>Caiman yacare</i> (Daudin, 1802)</h2>
+            <p><strong>Etimología:</strong> "<i>Caiman</i>": caimán; "<i>yacare</i>": del guaraní "yacaré"<br>
+            <strong>Procedencia:</strong> Orán, Salta, Argentina.<br>
+            <strong>N° Colección:</strong> ORANVERT-herp-002</p>
+            <p><strong>Material:</strong> Ejemplar conservado, buen estado de conservación.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="TESTUDINES">
+          <div class="card-image" style="background-image: url('11.jpg');"></div>
+          <div class="card-text">
+            <span class="date">TESTUDINES</span>
+            <h2><i>Phrynops hilarii</i> (Duméril & Bibron, 1835)</h2>
+            <p><strong>Etimología:</strong> "sapo" + epíteto en honor a É.G. Saint-Hilaire<br>
+            <strong>Procedencia:</strong> Orán, Salta.<br>
+            <strong>N° Colección:</strong> ORANVERT-herp-016</p>
+            <p><strong>Material:</strong> Ejemplar conservado en formol, buen estado de conservación.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="TESTUDINES">
+          <div class="card-image" style="background-image: url('12.jpg');"></div>
+          <div class="card-text">
+            <span class="date">TESTUDINES</span>
+            <h2><i>Chelonoidis chilensis</i> (Gray, 1871)</h2>
+            <p><strong>Etimología:</strong> "tortuga" + "de Chile"<br>
+            <strong>Procedencia:</strong> Las Lajitas, Salta, Argentina.<br>
+            <strong>N° Colección:</strong> ORANVERT-herp-020</p>
+            <p><strong>Material:</strong> Caparazón óseo y patas taxidermizadas.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="TEIFORMATA">
+          <div class="card-image" style="background-image: url('13.jpg');"></div>
+          <div class="card-text">
+            <span class="date">TEIFORMATA</span>
+            <h2><i>Salvator rufescens</i> (Günther, 1871)</h2>
+            <p><strong>Etimología:</strong> "salvador" + "rojizo"<br>
+            <strong>Procedencia:</strong> Ruta Nacional N°50, Orán, Salta.<br>
+            <strong>N° Colección:</strong> ORANVERT-herp-006</p>
+            <p><strong>Material:</strong> Ejemplar taxidermizado, buen estado de conservación.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="TEIFORMATA">
+          <div class="card-image" style="background-image: url('14.jpg');"></div>
+          <div class="card-text">
+            <span class="date">TEIFORMATA</span>
+            <h2><i>Salvator merianae</i> (Duméril & Bibron, 1839)</h2>
+            <p><strong>Etimología:</strong> "salvador" + en honor a Maria Sibylla Merian<br>
+            <strong>Procedencia:</strong> Las Lajitas, Salta, Argentina.<br>
+            <strong>N° Colección:</strong> ORANVERT-herp-007</p>
+            <p><strong>Material:</strong> Ejemplar taxidermizado, buen estado de conservación.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="SERPENTES">
+          <div class="card-image" style="background-image: url('15.jpg');"></div>
+          <div class="card-text">
+            <span class="date">SERPENTES</span>
+            <h2><i>Erythrolamprus</i> sp.</h2>
+            <p><strong>Etimología:</strong> "rojo brillante"<br>
+            <strong>Procedencia:</strong> Orán, Salta.<br>
+            <strong>N° Colección:</strong> ORANVERT-herp-012</p>
+            <p><strong>Material:</strong> Ejemplar conservado en formol.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="SERPENTES">
+          <div class="card-image" style="background-image: url('16.jpg');"></div>
+          <div class="card-text">
+            <span class="date">SERPENTES</span>
+            <h2><i>Bothrops neuwiedi</i> (Wagler, 1824)</h2>
+            <p><strong>Etimología:</strong> "boca angular" + en honor a Neuwied<br>
+            <strong>Procedencia:</strong> Ruta Nacional N°50, entrada de Orán, Salta.<br>
+            <strong>N° Colección:</strong> ORANVERT-herp-009</p>
+            <p><strong>Material:</strong> Tegumento completo desecado.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="MAMMALIA">
+          <div class="card-image" style="background-image: url('17.jpg');"></div>
+          <div class="card-text">
+            <span class="date">MAMMALIA</span>
+            <h2><i>Tapirus terrestris</i> (Linnaeus, 1758)</h2>
+            <p><strong>Etimología:</strong> "Tapir" + "terrestre"<br>
+            <strong>Procedencia:</strong> Los Naranjos, Orán, Salta, Argentina.<br>
+            <strong>N° Colección:</strong> ORANVERT-mastozool-002</p>
+            <p><strong>Material:</strong> Cráneo óseo, buen estado de conservación.</p>
+          </div>
+        </div>
+
+        <div class="card" data-grupo="MAMMALIA">
+          <div class="card-image" style="background-image: url('18.jpg');"></div>
+          <div class="card-text">
+            <span class="date">MAMMALIA</span>
+            <h2><i>Euphractus sexcinctus</i> (Linnaeus, 1758)</h2>
+            <p><strong>Etimología:</strong> "bien protegido" + "seis bandas"<br>
+            <strong>Procedencia:</strong> Orán, Salta.<br>
+            <strong>N° Colección:</strong> ORANVERT-mastozool-022</p>
+            <p><strong>Material:</strong> Cráneo óseo, buen estado de conservación.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. INVESTIGACIONES -->
+    <section id="investigaciones">
+      <h2>Investigaciones</h2>
+      <div class="clearfix">
+        <img src="27.jpg" alt="Investigación en campo" class="investigacion-img">
+        <ul style="list-style:none; padding:0;">
+          <li style="margin-bottom:14px;"><strong>Macrovertebrados de Orán</strong></li>
+        </ul>
+        <p>Desde la Cátedra de Vertebrados de la Facultad Regional Orán (UNSa) se desarrolla un <strong>proyecto de investigación CIUNSa</strong>, orientado al relevamiento y registro de macrovertebrados —mamíferos, aves y reptiles de tamaño visible (≥5 cm)— en el área de <strong>Finca El Oculto, Orán, Salta, Argentina</strong>.</p>
+        <p style="margin-top:10px;">La Finca El Oculto se localiza a 30 km al oeste de la ciudad de San Ramón de la Nueva Orán, en el Departamento Orán, Salta. Se emplaza en un valle encajonado delimitado por las Sierras Bajas de Orán al este y las estribaciones de la Serranía del Divisadero al oeste. Su principal colector de drenaje es el Arroyo El Oculto, cuyas aguas desembocan en el río Blanco.</p>
+        <p style="margin-top:10px;">Este sector constituye un punto estratégico desde el punto de vista biogeográfico, ya que funciona como un <strong>corredor ecológico</strong> entre las yungas de altura y las llanuras chaqueñas, con elevada biodiversidad y alto valor de conservación.</p>
+        <p style="margin-top:10px;">El proyecto está dirigido por el <strong>Lic. Gerardo Gabriel Zacarías</strong>, con la participación del Dr. Nahuel Wayllace y la Ing. Valeria Luna, y la colaboración del Sr. Pablo Mealla (Secretaría de Turismo, Municipalidad de Orán). Se enmarca en un convenio de cooperación entre la UNSa y la Municipalidad de Orán.</p>
+      </div>
+    </section>
+
+    <!-- 4. PUBLICACIONES -->
+    <section id="publicaciones">
+      <h2>Publicaciones</h2>
+      <p>Todas las publicaciones sobre los ejemplares de esta colección estarán disponibles en este espacio. Próximamente se incorporarán trabajos científicos y comunicaciones de los proyectos vinculados a ORANVERT.</p>
+    </section>
+
+    <!-- 5. RECURSOS DIDÁCTICOS -->
+    <section id="recursos">
+      <h2>Recursos Didácticos</h2>
+      <p>Materiales de apoyo para docentes y estudiantes de Biología y Recursos Naturales.</p>
+      <ul class="recursos-lista">
+        <li>
+          <a href="https://drive.google.com/file/d/135ovz2uVSLTqmz8Kf3Tp8E8QL0D40spi/view?usp=sharing" target="_blank">
+            📄 Relaciones de parentesco de los grandes grupos de Cordados (PDF)
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 6. MAPA INTERACTIVO -->
+    <section id="mapa">
+      <h2>Mapa Interactivo</h2>
+      <p>Explorá los puntos de colecta de la colección. Hacé clic en los marcadores para ver información de cada espécimen.</p>
+      <div id="map"></div>
+      <p style="font-size:0.82rem; color:var(--verde-medio); margin-top:10px; text-align:left;">📍 Puntos de procedencia de ejemplares depositados en ORANVERT.</p>
+    </section>
+
+    <!-- 7. GALERÍA -->
+    <section id="galeria">
+      <h2>Galería</h2>
+      <p>Imágenes de actividades de campo, visitas y eventos vinculados a la colección. Pasá el cursor sobre cada imagen para ver la descripción.</p>
+      <div class="galeria-grid">
+        <figure>
+          <img src="19.jpg" alt="Viaje de campo Salta 2022">
+          <figcaption>Viaje de campo a la Reserva Municipal, Ciudad de Salta, 2022.</figcaption>
+        </figure>
+        <figure>
+          <img src="20.jpg" alt="Museo Ciencias Naturales 2022">
+          <figcaption>Visita al Museo de Ciencias Naturales Miguel Ángel Arra, Salta, 2022.</figcaption>
+        </figure>
+        <figure>
+          <img src="21.jpg" alt="Finca El Oculto 2024">
+          <figcaption>Viaje de campo a Finca El Oculto, Orán, 2024.</figcaption>
+        </figure>
+        <figure>
+          <img src="22.jpg" alt="Observación aves Río Blanco 2024">
+          <figcaption>Observando aves en el Río Blanco, Orán, 2024.</figcaption>
+        </figure>
+        <figure>
+          <img src="23.jpg" alt="Colecta Finca El Oculto 2024">
+          <figcaption>Colecta de ejemplares óseos, Finca El Oculto, 2024.</figcaption>
+        </figure>
+        <figure>
+          <img src="24.jpg" alt="Colección taxidermizada 2024">
+          <figcaption>Colección taxidermizada, donación familia Becerra & Donalicio, 2024.</figcaption>
+        </figure>
+        <figure>
+          <img src="25.jpg" alt="Jornadas Ambientales 2024">
+          <figcaption>1° Jornadas de Concientización Ambiental, FRO, 2024.</figcaption>
+        </figure>
+        <figure>
+          <img src="26.jpg" alt="Visita escuelas 2024">
+          <figcaption>Visita de escuelas secundarias de Orán, 2024.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 8. CONTACTO -->
+    <section id="contacto">
+      <h2>Contacto</h2>
+      <div class="contacto-info">
+        <div class="info-item">
+          <span class="info-icon">✉️</span>
+          <p><a href="mailto:oranvertebrados@gmail.com">oranvertebrados@gmail.com</a></p>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">📍</span>
+          <p>Facultad Regional Orán, Edificio Fassio.<br>Av. Fassio & Chaco, San Ramón de la Nueva Orán, Salta, Argentina.</p>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">🏛️</span>
+          <p>Universidad Nacional de Salta · Facultad Regional Orán</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 <span>ORANVERT</span> – Colección Científica Didáctica de Vertebrados.<br>
+      Developed by <span>Gerardo Gabriel Zacarías</span> · Todos los derechos reservados.
+    </footer>
+
+  </div><!-- /main-content -->
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // ===== MENÚ MÓVIL =====
+    function toggleMenu() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      sidebar.classList.toggle('open');
+      overlay.classList.toggle('visible');
+    }
+
+    // ===== FILTRO CARDS =====
+    function filtrar(grupo, btn) {
+      document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
+      btn.classList.add('activo');
+      document.querySelectorAll('.card').forEach(card => {
+        if (grupo === 'todos' || card.dataset.grupo === grupo) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // ===== MENÚ ACTIVO AL SCROLL =====
+    document.querySelectorAll('.sidebar a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 20, behavior: 'smooth' });
+          }
+          // Cerrar menú en móvil
+          document.getElementById('sidebar').classList.remove('open');
+          document.getElementById('overlay').classList.remove('visible');
+        }
+      });
+    });
+    function setActiveMenu() {
+      const fromTop = window.scrollY + 60;
+      document.querySelectorAll('.sidebar a').forEach(link => {
+        const section = document.querySelector(link.getAttribute('href'));
+        if (section && section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+    }
+    window.addEventListener('scroll', setActiveMenu);
+    setActiveMenu();
+
+    // ===== GRÁFICOS =====
+    window.addEventListener('load', function() {
+      const clases = ['ICT', 'HERP', 'ORNITH.', 'MASTOZ.'];
+      const colores = ['#038232','#48b810','#a3e635','#f6c700'];
+
+      new Chart(document.getElementById('graficoTorta'), {
+        type: 'pie',
+        data: {
+          labels: ['ORANVERT-ict','ORANVERT-herp','ORANVERT-ornithol','ORANVERT-mastozool'],
+          datasets: [{ data: [14, 29, 32, 52], backgroundColor: colores, borderWidth: 2, borderColor: '#fff' }]
+        },
+        options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } } }
+      });
+
+      new Chart(document.getElementById('graficoHistograma1'), {
+        type: 'bar',
+        data: {
+          labels: clases,
+          datasets: [{ label: 'Ejemplares', data: [14, 29, 32, 52], backgroundColor: colores, borderRadius: 6 }]
+        },
+        options: { responsive: true, scales: { y: { beginAtZero: true, ticks: { stepSize: 10 } } }, plugins: { legend: { display: false } } }
+      });
+
+      new Chart(document.getElementById('graficoHistograma2'), {
+        type: 'bar',
+        data: {
+          labels: clases,
+          datasets: [{ label: 'Especies', data: [9, 16, 16, 25], backgroundColor: colores, borderRadius: 6 }]
+        },
+        options: { responsive: true, scales: { y: { beginAtZero: true, ticks: { stepSize: 5 } } }, plugins: { legend: { display: false } } }
+      });
+    });
+
+    // ===== MAPA LEAFLET =====
+    (function loadLeaflet() {
+      var link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/leaflet/dist/leaflet.css';
+      document.head.appendChild(link);
+      var script = document.createElement('script');
+      script.src = 'https://unpkg.com/leaflet/dist/leaflet.js';
+      script.onload = initMap;
+      document.body.appendChild(script);
+    })();
+
+    function initMap() {
+      var map = L.map('map').setView([-23.136111, -64.322222], 5);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+      }).addTo(map);
+      var puntos = [
+        {lat: 10.9640, lng: -64.1667, info: '<i>Carcharhinus leucas</i> · Islote Isla Margarita, Venezuela'},
+        {lat: -42.7692, lng: -65.0385, info: '<i>Callorhinchus callorynchus</i> · Puerto Madryn, Chubut'},
+        {lat: -22.7375, lng: -64.3425, info: '<i>Pseudoplatystoma fasciatum</i>, <i>Salminus brasiliensis</i> · Aguas Blancas-Bermejo, Salta'},
+        {lat: -23.3333, lng: -64.25, info: 'Múltiples especies · Departamento Orán, Salta'},
+        {lat: -23.3219, lng: -64.2267, info: '<i>Caiman latirostris</i> · Ruta Prov. N°5, Pichanal, Salta'},
+        {lat: -24.9333, lng: -65.8000, info: '<i>Rhea americana</i> · Finca Manzano, Rosario de Lerma, Salta'},
+        {lat: -22.9500, lng: -64.3500, info: '<i>Jacana jacana</i> · Junta Ríos Pescado y Bermejo, Orán'},
+        {lat: -23.1286, lng: -64.3214, info: '<i>Salvator rufescens</i>, <i>Bothrops neuwiedi</i> · Ruta Nac. N°50, Orán'},
+        {lat: -24.72762, lng: -64.19335, info: '<i>Chelonoidis chilensis</i>, <i>Salvator merianae</i> · Las Lajitas, Salta'},
+        {lat: -23.1191, lng: -64.6764, info: '<i>Tapirus terrestris</i> · Los Naranjos, Orán, Salta'}
+      ];
+      puntos.forEach(function(p) {
+        L.marker([p.lat, p.lng])
+          .addTo(map)
+          .bindPopup('<div style="font-size:0.88rem; line-height:1.5;">' + p.info + '</div>');
+      });
+    }
+  </script>
+</body>
+</html>
